@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<p th:text = "${person.getName() + ',' + person.getAge()}"> </p>
+
+<p th:text = "${person.getId()}"></p>
+
+<br>
+
+<a th:href="@{/people/{id}/edit(id=${person.id})}">
+    Edit person
+</a>
+
+<form th:method = "DELETE" th:action = "@{/people/{id}(id = ${person.getId()})}">
+<input type = "submit" value="Delete">
+</form>
+
+<hr>
+<div th:if = "${isPersonHaveBooks}">
+    <p style="font-size: large">Книги: </p>
+    <div th:each = "book: ${personBooks}">
+
+    <a th:href="@{/books/{id}(id=${book.getId()})}"
+       th:text ="${book.getName() + ', ' + book.getAuthor() + ', ' + book.getYear()}"
+    >user</a>
+    </div>
+</div>
+
+<div th:unless = "${isPersonHaveBooks}">
+
+    <p> У данного пользователя нет книг</p>
+</div>
+</body>
+</html>

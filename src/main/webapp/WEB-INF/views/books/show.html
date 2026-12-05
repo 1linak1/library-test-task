@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<p th:text = "${book.getName() + ', ' + book.getAuthor() + ', ' + book.getYear()}"> </p>
+
+<p th:text = "${book.getId()}"></p>
+
+<br>
+
+<a th:href="@{/books/{id}/edit(id=${book.id})}">
+    Edit book
+</a>
+
+<form th:method = "DELETE" th:action = "@{/books/{id}(id = ${book.getId()})}">
+    <input type = "submit" value="Delete book">
+</form>
+
+<hr>
+<div th:if="${book.personId == null}">
+    <p>
+        В данный момент книга свободна
+    </p>
+    <br>
+    <form  th:method="PATCH" th:action="@{/books/{id}/assign(id=${book.getId()})}">
+    <select name="personId">
+        <option th:each="person: ${people}"
+                th:value="${person.getId()}"
+                th:text="${person.getName()}"> Person
+        </option>
+    </select>
+    <input type = "submit" value="Assign book to a person">
+</form>
+</div>
+
+<div th:if="${book.personId != null}">
+
+    <p th:object="${personHoldsABook}" th:text = "${'В данный момент книга находится у ' + personHoldsABook.getName()}">
+
+    <form th:method="PATCH"
+          th:action="@{/books/{id}/return(id=${book.getId()})}">
+
+        <button type="submit">Return book</button>
+    </form>
+</div>
+</body>
+</html>
